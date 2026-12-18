@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="TrueCenter Solutions LLC — Software development and technology services based in Round Rock, Texas. We build management and automation systems for businesses." />
+<link rel="icon" href="data:," />
+<title>TrueCenter Solutions LLC — Software Development & Technology Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f7;
+    --surface:#ffffff;
+    --surface-2:#eef2f3;
+    --ink:#13222e;
+    --ink-2:#2c3f4e;
+    --muted:#5c6f7d;
+    --line:#d9e0e4;
+    --accent:#0e4d64;
+    --accent-strong:#0a3a4d;
+    --accent-soft:#e3eef1;
+    --footer-bg:#13222e;
+    --footer-ink:#e8eef1;
+    --footer-muted:#9db0bd;
+    --radius:10px;
+    --max:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d151c;
+      --surface:#15222d;
+      --surface-2:#1a2a36;
+      --ink:#e9eff3;
+      --ink-2:#cdd9e0;
+      --muted:#9db0bd;
+      --line:#2a3d4b;
+      --accent:#7fc0d4;
+      --accent-strong:#a8d6e4;
+      --accent-soft:#1c333f;
+      --footer-bg:#0a1117;
+      --footer-ink:#e9eff3;
+      --footer-muted:#8fa3b1;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  a:hover{color:var(--accent-strong)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    min-height:68px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-height:44px}
+  .brand-mark{
+    width:40px;height:40px;flex:0 0 40px;border-radius:8px;
+    background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Source Serif 4", Georgia, serif;font-weight:700;font-size:19px;letter-spacing:.02em;
+  }
+  @media (prefers-color-scheme: dark){ .brand-mark{color:#0d151c} }
+  .brand-text{line-height:1.15}
+  .brand-text strong{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .brand-text span{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+  nav.main{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  nav.main a{
+    display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;
+    color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500;border-radius:6px;
+  }
+  nav.main a:hover{background:var(--surface-2);color:var(--ink)}
+  nav.main a.nav-privacy{border:1px solid var(--line);margin-left:6px;padding-left:14px;padding-right:14px}
+
+  /* Hero */
+  .hero{padding:64px 0 56px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:48px;align-items:start}
+  .hero h1{
+    font-family:"Source Serif 4", Georgia, serif;
+    font-size:clamp(36px,5.2vw,54px);line-height:1.08;letter-spacing:-.015em;
+    margin:0 0 20px;font-weight:700;color:var(--ink);text-wrap:balance;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .lede{font-size:19px;line-height:1.6;color:var(--ink-2);margin:0 0 28px;max-width:36em}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+    padding:12px 22px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;
+  }
+  .btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+  .btn-primary:hover{background:var(--accent-strong);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#0d151c} .btn-primary:hover{color:#0d151c} }
+  .btn-secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-secondary:hover{border-color:var(--muted);color:var(--ink)}
+  .fact-panel{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 24px 8px;
+  }
+  .fact-panel h2{font-size:13px;font-family:"IBM Plex Mono", monospace;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  .fact{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+  .fact:first-of-type{border-top:none;padding-top:0}
+  .fact dt{font-size:14.5px;color:var(--muted);font-weight:500}
+  .fact dd{margin:0;font-size:14.5px;font-weight:600;text-align:right;color:var(--ink)}
+  .fact dd a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+  dl.facts{margin:0 0 16px}
+
+  /* Sections */
+  section.block{padding:56px 0}
+  section.block + section.block{border-top:1px solid var(--line)}
+  .section-head{max-width:720px;margin-bottom:32px}
+  .section-head h2{
+    font-family:"Source Serif 4", Georgia, serif;font-size:clamp(27px,3.4vw,34px);
+    line-height:1.2;letter-spacing:-.01em;margin:0 0 12px;font-weight:700;
+  }
+  .section-head p{margin:0;color:var(--ink-2);font-size:17.5px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .prose p{margin:0 0 16px;color:var(--ink-2)}
+  .prose p:last-child{margin-bottom:0}
+  .prose strong{color:var(--ink)}
+
+  .cap-list{list-style:none;margin:0;padding:0}
+  .cap-list li{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:16px}
+  .cap-list li:first-child{border-top:none;padding-top:0}
+  .cap-num{font-family:"IBM Plex Mono", monospace;font-size:14px;color:var(--accent);font-weight:500;padding-top:3px}
+  .cap-list h3{margin:0 0 5px;font-size:17.5px;font-weight:600}
+  .cap-list p{margin:0;color:var(--muted);font-size:16px}
+
+  .spotlight{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px;display:grid;grid-template-columns:1.3fr .7fr;gap:36px;
+  }
+  .spotlight h3{font-family:"Source Serif 4", Georgia, serif;font-size:24px;margin:0 0 10px;line-height:1.25}
+  .spotlight p{margin:0 0 14px;color:var(--ink-2)}
+  .spotlight p:last-child{margin-bottom:0}
+  .spot-tags{list-style:none;margin:0;padding:0}
+  .spot-tags li{
+    font-size:15px;font-weight:500;color:var(--ink-2);
+    padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:baseline;
+  }
+  .spot-tags li:first-child{border-top:none;padding-top:2px}
+  .spot-tags li::before{content:"—";color:var(--accent);font-weight:600}
+
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+  .principle{padding:26px 24px}
+  .principle + .principle{border-left:1px solid var(--line)}
+  .principle h3{margin:0 0 8px;font-size:16.5px;font-weight:600}
+  .principle p{margin:0;font-size:15.5px;color:var(--muted)}
+
+  .contact-band{
+    background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px 32px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;
+  }
+  .contact-band h2{font-family:"Source Serif 4", Georgia, serif;font-size:26px;margin:0 0 6px;line-height:1.25}
+  .contact-band p{margin:0;color:var(--ink-2);max-width:34em}
+  .contact-email{font-size:18px;font-weight:600;white-space:nowrap}
+
+  /* Footer */
+  footer.site{background:var(--footer-bg);color:var(--footer-ink);margin-top:0}
+  .footer-inner{padding:44px 0 36px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  footer.site .f-brand{font-weight:700;font-size:17px;margin-bottom:8px}
+  footer.site p{margin:0;color:var(--footer-muted);font-size:14.5px;max-width:30em}
+  footer.site h3{font-size:13px;font-family:"IBM Plex Mono", monospace;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--footer-muted);margin:0 0 14px}
+  footer.site ul{list-style:none;margin:0;padding:0}
+  footer.site li{margin-bottom:4px}
+  footer.site ul a{
+    color:var(--footer-ink);text-decoration:none;font-size:15px;
+    display:inline-flex;align-items:center;min-height:36px;padding:4px 0;
+  }
+  footer.site ul a:hover{text-decoration:underline}
+  .footer-base{border-top:1px solid rgba(255,255,255,.14);padding:18px 0 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .footer-base span{font-size:13.5px;color:var(--footer-muted)}
+
+  /* Privacy page */
+  .privacy-hero{padding:48px 0 8px}
+  .back-link{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 0;font-size:15px;font-weight:500;text-decoration:none}
+  .privacy-hero h1{font-family:"Source Serif 4", Georgia, serif;font-size:clamp(32px,4.6vw,44px);line-height:1.12;margin:14px 0 10px;letter-spacing:-.01em}
+  .privacy-meta{color:var(--muted);font-size:15.5px;margin:0}
+  .privacy-body{max-width:780px;padding:28px 0 64px}
+  .privacy-body h2{font-size:20px;font-weight:700;margin:36px 0 10px;line-height:1.35}
+  .privacy-body h2:first-child{margin-top:8px}
+  .privacy-body p{margin:0 0 14px;color:var(--ink-2)}
+  .privacy-body ul{margin:0 0 14px;padding-left:22px;color:var(--ink-2)}
+  .privacy-body li{margin-bottom:6px}
+  .privacy-body strong{color:var(--ink)}
+  .privacy-note{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin:28px 0;
+  }
+  .privacy-note p{margin:0}
+
+  .view[hidden]{display:none !important}
+
+  @media (max-width: 860px){
+    .hero{padding:44px 0 40px}
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .two-col{grid-template-columns:1fr;gap:32px}
+    .spotlight{grid-template-columns:1fr;gap:20px;padding:26px 22px}
+    .principles{grid-template-columns:1fr}
+    .principle + .principle{border-left:none;border-top:1px solid var(--line)}
+    .footer-inner{grid-template-columns:1fr;gap:28px}
+    section.block{padding:44px 0}
+    .contact-band{padding:28px 22px}
+    nav.main a{padding:8px 9px;font-size:14.5px}
+    nav.main a.nav-privacy{margin-left:2px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    header.site, .hero-actions, .back-link{display:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" data-home-link aria-label="TrueCenter Solutions LLC — home">
+      <span class="brand-mark" aria-hidden="true">TC</span>
+      <span class="brand-text">
+        <strong>TrueCenter Solutions LLC</strong>
+        <span>Software Development &amp; Technology Services</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="#about" data-home-anchor="about">About</a>
+      <a href="#what-we-build" data-home-anchor="what-we-build">What We Build</a>
+      <a href="#contact" data-home-anchor="contact">Contact</a>
+      <a href="#/privacy" class="nav-privacy">Privacy Policy</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HOME VIEW ============ -->
+<div class="view" id="view-home">
+  <main id="top">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Business software, built to be used <em>every day</em>.</h1>
+          <p class="lede">TrueCenter Solutions LLC is a software development and technology services company based in Round Rock, Texas. We design and build management and automation systems that help businesses run their daily operations — clearly, reliably, and without unnecessary complexity.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:contact@truecentersolutions.com">Get in touch</a>
+            <a class="btn btn-secondary" href="#what-we-build" data-home-anchor="what-we-build">What we build</a>
+          </div>
+        </div>
+        <aside class="fact-panel" aria-label="Company facts">
+          <h2>Company</h2>
+          <dl class="facts">
+            <div class="fact"><dt>Legal name</dt><dd>TrueCenter Solutions LLC</dd></div>
+            <div class="fact"><dt>Headquarters</dt><dd>Round Rock, Texas, USA</dd></div>
+            <div class="fact"><dt>Focus</dt><dd>Management &amp; automation systems</dd></div>
+            <div class="fact"><dt>Website</dt><dd>truecentersolutions.com</dd></div>
+            <div class="fact"><dt>Contact</dt><dd><a href="mailto:contact@truecentersolutions.com">contact@truecentersolutions.com</a></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>About TrueCenter Solutions</h2>
+          <p>A small, focused software company building practical systems for real operations.</p>
+        </div>
+        <div class="two-col prose">
+          <div>
+            <p>TrueCenter Solutions LLC was founded in Round Rock, Texas, to develop software that solves concrete operational problems: organizing teams, tracking time, coordinating schedules, and giving owners and managers a clear view of their business.</p>
+            <p>We work end to end — product design, development, deployment, and ongoing support — so the systems we deliver stay aligned with how our clients actually work.</p>
+          </div>
+          <div>
+            <p>Our approach is deliberately straightforward: <strong>build for daily use, keep data organized and secure, and improve continuously</strong> based on real feedback from the people using the software in production.</p>
+            <p>Every client’s data is kept separate, access is limited to authorized users, and we never sell client or end-user data. Our full practices are described in our <a href="#/privacy">Privacy Policy</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="what-we-build" style="background:var(--surface)">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What we build</h2>
+          <p>Management and automation systems for businesses that run on schedules, teams, and daily routines.</p>
+        </div>
+        <div class="two-col">
+          <ol class="cap-list">
+            <li>
+              <span class="cap-num">01</span>
+              <div>
+                <h3>Management systems</h3>
+                <p>Internal platforms that centralize a company’s core operations — people, schedules, tasks, and records — in one place.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cap-num">02</span>
+              <div>
+                <h3>Workflow automation</h3>
+                <p>Tools that replace repetitive manual work — calculations, summaries, and routine checks — with reliable automated processes.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cap-num">03</span>
+              <div>
+                <h3>Team operations apps</h3>
+                <p>Mobile and web applications employees and managers use on the floor, every shift: schedules, time records, and day-to-day coordination.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="spotlight" style="align-self:start;grid-template-columns:1fr;gap:18px">
+            <div>
+              <h3>Our first product: a restaurant management system</h3>
+              <p>Our first product is a management system built for restaurants — covering staff scheduling, time and attendance records, and operational data for ownership and management.</p>
+              <p>It is not a prototype: it is used daily, in real operation, by a working restaurant team.</p>
+            </div>
+            <ul class="spot-tags">
+              <li>Staff scheduling &amp; shift management</li>
+              <li>Time clock &amp; attendance records</li>
+              <li>Operational dashboards for owners</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How we work</h2>
+        </div>
+        <div class="principles">
+          <div class="principle">
+            <h3>Built for real operations</h3>
+            <p>Software is designed around the daily routine of the business that uses it — tested in production, not just in theory.</p>
+          </div>
+          <div class="principle">
+            <h3>Client data stays separate</h3>
+            <p>Each client’s information is isolated and accessible only to that client’s authorized users. Data is never mixed between clients.</p>
+          </div>
+          <div class="principle">
+            <h3>Security-minded by default</h3>
+            <p>Access controls, encrypted connections, and careful handling of operational data are part of every system we ship.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="contact" style="padding-top:0;border-top:none">
+      <div class="wrap">
+        <div class="contact-band">
+          <div>
+            <h2>Contact us</h2>
+            <p>For inquiries about our software and technology services, or for any privacy-related question, write to us:</p>
+          </div>
+          <a class="btn btn-primary contact-email" href="mailto:contact@truecentersolutions.com">contact@truecentersolutions.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ PRIVACY VIEW ============ -->
+<div class="view" id="view-privacy" hidden>
+  <main>
+    <div class="wrap">
+      <div class="privacy-hero">
+        <a class="back-link" href="#top" data-home-link>← Back to home</a>
+        <h1>Privacy Policy</h1>
+        <p class="privacy-meta">TrueCenter Solutions LLC &nbsp;·&nbsp; Effective date: December 2026 &nbsp;·&nbsp; Last updated: December 2026</p>
+      </div>
+      <div class="privacy-body">
+        <p>This Privacy Policy describes how <strong>TrueCenter Solutions LLC</strong> (“TrueCenter Solutions,” “we,” “us,” or “our”), a company based in Round Rock, Texas, USA, handles information in connection with the software applications and technology services we provide to business clients (the “Services”).</p>
+        <p>Our Services are business tools. They are provided to a client organization and used by that organization’s authorized employees and representatives. We process information on behalf of our clients in order to operate the Services they have contracted for.</p>
+
+        <h2>1. Information we process</h2>
+        <p>The applications we develop process account and operational information provided by the client organization and its authorized users, which may include:</p>
+        <ul>
+          <li><strong>Account information</strong> — names, work e-mail addresses, roles, and login credentials of the client’s authorized users.</li>
+          <li><strong>Workforce and scheduling data</strong> — work schedules, shifts, and availability submitted by the client and its employees.</li>
+          <li><strong>Time and attendance records</strong> — clock-in and clock-out records and related attendance data.</li>
+          <li><strong>Operational data</strong> — business information the client enters into or generates through the Services, such as tasks, internal records, and operational summaries.</li>
+          <li><strong>Technical information</strong> — basic device, browser, and usage information needed to operate, secure, and troubleshoot the Services.</li>
+        </ul>
+        <p>We do not require, and our Services are not designed to collect, sensitive personal information such as financial account details, government identification numbers, or health information.</p>
+
+        <h2>2. How we use information</h2>
+        <p>We use the information described above solely to:</p>
+        <ul>
+          <li>Provide, operate, and maintain the Services contracted by the client organization;</li>
+          <li>Authenticate authorized users and control access to each client’s data;</li>
+          <li>Provide support and respond to requests from the client organization;</li>
+          <li>Protect the security and integrity of the Services; and</li>
+          <li>Comply with applicable legal obligations.</li>
+        </ul>
+        <p>We do not use client or end-user information for advertising, and we do not build marketing profiles from it.</p>
+
+        <h2>3. We do not sell data</h2>
+        <p><strong>We do not sell, rent, or trade personal information.</strong> We do not share information with third parties for their own marketing purposes.</p>
+        <p>We may rely on a limited number of service providers (for example, cloud hosting and infrastructure providers) that process information only on our behalf, under contract, and only as needed to operate the Services. We may also disclose information when required by law or to protect the rights, safety, and security of our clients, their users, or TrueCenter Solutions.</p>
+
+        <h2>4. Separation of client data</h2>
+        <p>Each client organization’s data is kept separate. Information belonging to one client is never mixed with, disclosed to, or made accessible to another client. Access to a client’s information is limited to that client’s authorized users and to the TrueCenter Solutions personnel who need it to operate and support the Services.</p>
+
+        <h2>5. Security</h2>
+        <p>We apply administrative and technical safeguards appropriate to the nature of the information we process, including access controls, authentication, and encryption of data in transit. No system is completely secure, but we work to protect information against unauthorized access, loss, or misuse, and we review our practices as our Services evolve.</p>
+
+        <h2>6. Data retention</h2>
+        <p>We retain information for as long as needed to provide the Services to the client organization and as required by applicable law. When a client relationship ends, or when the client organization requests it, we will delete or return the client’s data in accordance with the client’s instructions, subject to any legal retention obligations.</p>
+
+        <h2>7. Access, correction, and deletion rights</h2>
+        <p>Because we process information on behalf of our client organizations, requests to access, correct, export, or delete personal information should be directed to the client organization (for example, your employer), which controls that information.</p>
+        <p>Client organizations may also contact us directly at any time to request access to, correction of, or deletion of the data we hold on their behalf, and we will act on verified requests from the client organization. Individuals who contact us directly will be referred to their organization where appropriate, and we will support the organization in responding.</p>
+
+        <h2>8. Children’s privacy</h2>
+        <p>Our Services are intended for business use by adults in a work context. They are not directed to children, and we do not knowingly collect personal information from children under 13.</p>
+
+        <h2>9. Changes to this policy</h2>
+        <p>We may update this Privacy Policy from time to time. When we do, we will post the updated version on this page and revise the “Last updated” date above. Material changes will be communicated to client organizations through the Services or by e-mail.</p>
+
+        <div class="privacy-note">
+          <p><strong>Privacy contact.</strong> Questions about this Privacy Policy or about how we handle information may be sent to <a href="mailto:contact@truecentersolutions.com">contact@truecentersolutions.com</a>. TrueCenter Solutions LLC is based in Round Rock, Texas, USA.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="f-brand">TrueCenter Solutions LLC</div>
+        <p>Software development and technology services. We build management and automation systems for businesses, from Round Rock, Texas.</p>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="#about" data-home-anchor="about">About</a></li>
+          <li><a href="#what-we-build" data-home-anchor="what-we-build">What We Build</a></li>
+          <li><a href="#contact" data-home-anchor="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal &amp; Contact</h3>
+        <ul>
+          <li><a href="#/privacy">Privacy Policy</a></li>
+          <li><a href="mailto:contact@truecentersolutions.com">contact@truecentersolutions.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 TrueCenter Solutions LLC. All rights reserved.</span>
+      <span>Round Rock, Texas, USA · truecentersolutions.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var homeView = document.getElementById('view-home');
+  var privacyView = document.getElementById('view-privacy');
+  var baseTitle = 'TrueCenter Solutions LLC — Software Development & Technology Services';
+  var privacyTitle = 'Privacy Policy — TrueCenter Solutions LLC';
+  var showingPrivacy = false;
+
+  // Best-effort URL sync only: view switching never depends on the hash,
+  // because the host shell does not always deliver hashchange events.
+  function syncHash(hash){
+    try { history.replaceState(null, '', hash); } catch (e) { /* sandboxed frame: ignore */ }
+  }
+
+  function scrollToId(id){
+    var el = document.getElementById(id);
+    if (el){
+      // Defer so layout settles after un-hiding.
+      setTimeout(function(){ el.scrollIntoView(); }, 30);
+      return true;
+    }
+    return false;
+  }
+
+  function showPrivacy(){
+    showingPrivacy = true;
+    homeView.hidden = true;
+    privacyView.hidden = false;
+    document.title = privacyTitle;
+    window.scrollTo(0, 0);
+    syncHash('#/privacy');
+  }
+
+  function showHome(anchor){
+    showingPrivacy = false;
+    privacyView.hidden = true;
+    homeView.hidden = false;
+    document.title = baseTitle;
+    syncHash(anchor ? '#' + anchor : '#top');
+    if (anchor && anchor !== 'top' && scrollToId(anchor)) return;
+    window.scrollTo(0, 0);
+  }
+
+  function hashIsPrivacy(){
+    return location.hash === '#/privacy' || location.hash === '#privacy-policy';
+  }
+
+  // Deep link / browser back-forward support.
+  function renderFromHash(){
+    if (hashIsPrivacy()){
+      if (!showingPrivacy) showPrivacy();
+      return;
+    }
+    var id = location.hash.replace('#', '');
+    if (showingPrivacy){
+      showHome(id && id !== 'top' ? id : null);
+    } else if (id && id !== 'top'){
+      scrollToId(id);
+    } else if (id === 'top'){
+      window.scrollTo(0, 0);
+    }
+  }
+
+  // Privacy links: switch views directly on click, no hash round-trip.
+  document.querySelectorAll('a[href="#/privacy"], a[href="#privacy-policy"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      showPrivacy();
+    });
+  });
+
+  // Section links (About / What We Build / Contact): leave privacy view if needed.
+  document.querySelectorAll('[data-home-anchor]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var target = a.getAttribute('data-home-anchor');
+      if (showingPrivacy){
+        e.preventDefault();
+        showHome(target);
+      }
+    });
+  });
+
+  // Home links (brand, "Back to home").
+  document.querySelectorAll('[data-home-link]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      if (showingPrivacy){
+        showHome(null);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        syncHash('#top');
+      }
+    });
+  });
+
+  window.addEventListener('hashchange', renderFromHash);
+  renderFromHash();
+})();
+</script>
+</body>
+</html>
